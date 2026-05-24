@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏡 SEU NOVO LAR EM POMPEU COM GOSTO DE INFÂNCIA E QUINTAL COM FRUTAS NO PÉ!</title>
+    <style>
+        /* Reset e Base Estilo QuintoAndar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fa;
+            color: #2d3844;
+            line-height: 1.5;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e1e5eb;
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tag-anuncio {
+            background-color: #e2e8f0;
+            color: #4a5568;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+        }
+
+        /* Container Principal */
+        .main-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Título Principal */
+        .titulo-secao {
+            padding: 24px 20px;
+            background: #fff;
+            border-bottom: 1px solid #e1e5eb;
+        }
+
+        .titulo-secao h1 {
+            font-size: 24px;
+            color: #2d3844;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        /* Carrossel Corrigido (Estilo Toque Mobile Nativo) */
+        .carrossel-wrapper {
+            position: relative;
+            background: #000;
+            width: 100%;
+        }
+
+        .carrossel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Esconde a barra de rolagem */
+        .carrossel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slide {
+            min-width: 100%;
+            scroll-snap-align: start;
+            position: relative;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .slide-legenda {
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Setas do Carrossel */
+        .carrossel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3844;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .btn-prev { left: 12px; }
+        .btn-next { right: 12px; }
+
+        /* Grid de Conteúdo */
+        .conteudo-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .conteudo-grid {
+                grid-template-columns: 2fr 1fr;
+                padding: 24px 0;
+            }
+            .titulo-secao {
+                padding: 32px 0;
+                background: transparent;
+                border-bottom: none;
+            }
+            .main-container {
+                padding: 0 20px;
+            }
+            .carrossel-wrapper {
+                border-radius: 8px;
+                overflow: hidden;
+                margin-top: 20px;
+            }
+        }
+
+        /* Ficha Técnica e Aspectos */
+        .painel-info {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #e1e5eb;
+            margin-bottom: 20px;
+        }
+
+        .chips-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .chip {
+            background: #f2f4f7;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #4c5a6d;
+            font-weight: 500;
+        }
+
+        .chip strong {
+            color: #2d3844;
+            display: block;
+            font-size: 16px;
+        }
+
+        /* Estilo do Chip de Endereço em destaque completo */
+        .chip-endereco {
+            grid-column: span 2;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        /* Texto da Descrição */
+        .descricao-texto {
+            font-size: 16px;
+            color: #4c5a6d;
+            white-space: pre-line;
+        }
+
+        /* Card de Preço Fixado / Lateral */
+        .card-valores {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #e1e5eb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .preco-anterior {
+            text-decoration: line-through;
+            color: #a0aec0;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .preco-atual {
+            font-size: 32px;
+            font-weight: 800;
+            color: #2d3844;
+            margin-bottom: 4px;
+        }
+
+        .preco-aviso {
+            color: #e53e3e;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: inline-block;
+            background: #fff5f5;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .iptu-info {
+            font-size: 14px;
+            color: #718096;
+            border-top: 1px solid #edf2f7;
+            padding-top: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-cta-principal {
+            display: block;
+            background-color: #4e39bd;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: background 0.2s;
+            box-shadow: 0 4px 6px rgba(78, 57, 189, 0.2);
+        }
+
+        .btn-cta-principal:hover {
+            background-color: #3c2a9c;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #2d3844;
+            color: #a0aec0;
+            text-align: center;
+            padding: 24px;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <span class="tag-anuncio">Anúncio Pessoal</span>
+            <a href="https://wa.me/5531983536679?text=Oi%20Mateus,%20tenho%20interesse%20na%20casa%20em%20Pomp%C3%A9u!" class="btn-whatsapp" target="_blank">
+                WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- Galeria no Topo -->
+        <section class="carrossel-wrapper">
+            <button class="carrossel-btn btn-prev" onclick="navegarSlide(-1)">&#10094;</button>
+            <button class="carrossel-btn btn-next" onclick="navegarSlide(1)">&#10095;</button>
+
+            <div class="carrossel-container" id="carrossel">
+                <!-- 1. Frente da Casa -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564596/frente_2_qun1fd.jpg" alt="Frente da Casa">
+                    <div class="slide-legenda">Frente da Casa</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564595/frente_ypyqp1.jpg" alt="Frente da Casa">
+                    <div class="slide-legenda">Frente da Casa</div>
+                </div>
+                <!-- 2. Sala -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564596/Sala_1_od6cvx.jpg" alt="Sala">
+                    <div class="slide-legenda">Sala</div>
+                </div>
+                <!-- 3. Quarto 1 -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564596/Quarto_1_Foto_2_kd5wtf.jpg" alt="Quarto 1">
+                    <div class="slide-legenda">Quarto 1</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564596/Quarto_1_Foto_1_ilzf6e.jpg" alt="Quarto 1">
+                    <div class="slide-legenda">Quarto 1</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564593/Dormitorio_2_Foto_1_acmtzy.jpg" alt="Quarto 1">
+                    <div class="slide-legenda">Quarto 1</div>
+                </div>
+                <!-- 4. Quarto 2 -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564595/Dormit%C3%B3rio_2_Foto_4_ljfsg0.jpg" alt="Quarto 2">
+                    <div class="slide-legenda">Quarto 2</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564594/Dormit%C3%B3rio_2_Foto_3_hgl0mm.jpg" alt="Quarto 2">
+                    <div class="slide-legenda">Quarto 2</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564593/Dormit%C3%B3rio_2_Foto_5_kzr4pk.jpg" alt="Quarto 2">
+                    <div class="slide-legenda">Quarto 2</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564592/Dormit%C3%B3rio_2_Foto_2_w5gfhz.jpg" alt="Quarto 2">
+                    <div class="slide-legenda">Quarto 2</div>
+                </div>
+                <!-- 5. Quarto 3 -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564597/Quarto_3_foto_1_nci4ex.jpg" alt="Quarto 3">
+                    <div class="slide-legenda">Quarto 3</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564596/Quarto_3_foto_2_o0ho2f.jpg" alt="Quarto 3">
+                    <div class="slide-legenda">Quarto 3</div>
+                </div>
+                <!-- 6. Banheiro -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564593/banheiro_2_ok2lt8.jpg" alt="Banheiro">
+                    <div class="slide-legenda">Banheiro</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564592/banheiro_1_mryv3x.jpg" alt="Banheiro">
+                    <div class="slide-legenda">Banheiro</div>
+                </div>
+                <!-- 7. Cozinha -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564593/Cozinha_1_izfhkd.jpg" alt="Cozinha">
+                    <div class="slide-legenda">Cozinha</div>
+                </div>
+                <!-- 8. Corredor Interno -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564592/Corredor_Interno_zxrzto.jpg" alt="Corredor Interno">
+                    <div class="slide-legenda">Corredor Interno</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564592/Corredor_Interno_zxrzto.jpg" alt="Corredor Interno">
+                    <div class="slide-legenda">Corredor Interno</div>
+                </div>
+                <!-- 9. Corredor Externo -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564594/Corredor_Externo_mjjbsf.jpg" alt="Corredor Externo">
+                    <div class="slide-legenda">Corredor Externo</div>
+                </div>
+                <!-- 10. Parte dos Fundos -->
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564593/atras_5_vkmflq.jpg" alt="Parte dos Fundos">
+                    <div class="slide-legenda">Parte dos Fundos</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564592/atras_4_br9gpv.jpg" alt="Parte dos Fundos">
+                    <div class="slide-legenda">Parte dos Fundos</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564591/atras_1_qs0te6.jpg" alt="Parte dos Fundos">
+                    <div class="slide-legenda">Parte dos Fundos</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564590/atras_2_e6rsrp.jpg" alt="Parte dos Fundos">
+                    <div class="slide-legenda">Parte dos Fundos</div>
+                </div>
+                <div class="slide">
+                    <img src="https://res.cloudinary.com/dtpwhqcvy/image/upload/v1779564590/atras_3_fw4xa6.jpg" alt="Parte dos Fundos">
+                    <div class="slide-legenda">Parte dos Fundos</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Título Principal -->
+        <section class="titulo-secao">
+            <h1>🏡 SEU NOVO LAR EM POMPEU COM GOSTO DE INFÂNCIA E QUINTAL COM FRUTAS NO PÉ!</h1>
+        </section>
+
+        <!-- Grid de Informações -->
+        <div class="conteudo-grid">
+            
+            <!-- Coluna Principal -->
+            <div>
+                <section class="painel-info">
+                    <div class="chips-container">
+                        <div class="chip chip-endereco"><strong>Localização</strong> Rua Tabelião João Rocha, Loteamento</div>
+                        <div class="chip"><strong>3</strong> Quartos</div>
+                        <div class="chip"><strong>1</strong> Banheiro</div>
+                        <div class="chip"><strong>3 Vagas</strong> Garagem</div>
+                        <div class="chip"><strong>Sala</strong> Ampla</div>
+                        <div class="chip"><strong>106 m²</strong> Construídos</div>
+                        <div class="chip"><strong>258 m²</strong> Área Total</div>
+                    </div>
+                    
+                    <div class="descricao-texto">
+Sabe aquela sensação de casa fresca, arejada e cheia de luz natural? É exatamente o que você vai encontrar aqui!
+
+Confira os detalhes dessa oportunidade:
+✨ Sala ampla para 2 ambientes (estar e jantar) – perfeita para as visitas!
+🛌 3 quartos aconchegantes
+🍳 Cozinha espaçosa
+🚗 Garagem para até 3 carros
+🌿 Espaço incrível na frente e atrás!
+
+E o melhor: um quintal com pomar já produzindo! Já pensou colher Acerola, Banana, Limão e Mamão fresquinhos no seu próprio jardim? 🍌🦅
+
+Ideal para quem tem crianças, pets ou simplesmente ama espaço e natureza.
+
+📲 Quer saber mais detalhes ou agendar uma visita? Chame no direct ou no WhatsApp!
+                    </div>
+                </section>
+            </div>
+
+            <!-- Coluna de Valores -->
+            <aside>
+                <div class="card-valores">
+                    <div class="preco-anterior">R$ 240.000</div>
+                    <div class="preco-atual">R$ 230.000</div>
+                    <div class="preco-aviso">Preço reduzido recentemente! ✨</div>
+                    
+                    <div class="iptu-info">
+                        <strong>IPTU:</strong> 6x de R$ 145
+                    </div>
+
+                    <a href="https://wa.me/5531983536679?text=Oi%20Mateus,%20tenho%20interesse%20na%20casa%20em%20Pomp%C3%A9u!" class="btn-cta-principal" target="_blank">
+                        Falar com Proprietário
+                    </a>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>Anúncio Pessoal • Pompéu/MG</p>
+    </footer>
+
+    <!-- Lógica de Rolagem Sólida -->
+    <script>
+        const container = document.getElementById('carrossel');
+
+        function navegarSlide(direcao) {
+            const larguraSlide = container.clientWidth;
+            container.scrollBy({
+                left: larguraSlide * direcao,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+</body>
+</html>
